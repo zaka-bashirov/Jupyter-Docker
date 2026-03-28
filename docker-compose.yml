@@ -1,0 +1,19 @@
+name: zeka-jupyter-docker
+services:
+  jupyter:
+    image: jupyter/datascience-notebook:latest
+    ports:
+      - "8890:8888"   # Xüsusi port mapping
+    volumes:
+      - ./notebooks:/home/jovyan/work   # Notebook-ları saxlamaq
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - GRANT_SUDO=yes   # Lazım olsa
+    command:
+      - start-notebook.sh
+      - --NotebookApp.token=''
+      - --NotebookApp.password=''
+      - --NotebookApp.allow_remote_access=True
+      - --ip=0.0.0.0
+      - --port=8888
+    restart: unless-stopped
